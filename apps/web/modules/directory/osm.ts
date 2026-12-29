@@ -2,7 +2,7 @@
 // modules/directory/osm.ts — real places of Ensenada from OpenStreetMap.
 //
 // Data © OpenStreetMap contributors, ODbL (credited in the footer and on place maps).
-// Read once a day by /api/cron/sync through the public Overpass API.
+// Read once a day by the /api/content/places list through the public Overpass API.
 // ============================================================================
 import { slugify } from '@/lib/utils'
 import type { PlaceType } from './types'
