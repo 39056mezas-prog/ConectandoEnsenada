@@ -52,7 +52,7 @@ export function Footer() {
               La plataforma digital de Ensenada, Baja California.
             </p>
             <p style={{ fontSize: '0.75rem', marginTop: '1rem', opacity: 0.7 }}>
-              Datos del mapa © <a
+              Datos del mapa y de lugares © <a
                 href="https://www.openstreetmap.org/copyright"
                 target="_blank"
                 rel="noopener noreferrer"

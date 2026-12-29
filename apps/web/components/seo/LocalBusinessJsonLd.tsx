@@ -6,6 +6,9 @@
 
 import type { PlaceDetails } from '@/modules/directory/types'
 
+/** `<` is escaped so a place name can never close the script tag. */
+const toScript = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003c')
+
 interface LocalBusinessJsonLdProps {
   place: PlaceDetails
   url: string
@@ -82,7 +85,7 @@ export function LocalBusinessJsonLd({ place, url }: LocalBusinessJsonLdProps) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      dangerouslySetInnerHTML={{ __html: toScript(jsonLd) }}
     />
   )
 }
@@ -107,7 +110,7 @@ export function BreadcrumbJsonLd({
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      dangerouslySetInnerHTML={{ __html: toScript(jsonLd) }}
     />
   )
 }

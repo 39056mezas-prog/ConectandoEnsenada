@@ -1,10 +1,14 @@
 'use client'
 
 import Image from 'next/image'
-import { MapPin, Star, BadgeCheck } from 'lucide-react'
+import { MapPin, Star, BadgeCheck, Building2, UtensilsCrossed, Umbrella, Mountain, Trees, Camera, type LucideIcon } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import { BrandMark } from '@/components/brand/BrandLogo'
 import type { PlaceSearchResult } from '@/modules/directory/types'
+
+const TYPE_ICON: Partial<Record<PlaceSearchResult['place_type'], LucideIcon>> = {
+  business: Building2, restaurant: UtensilsCrossed, beach: Umbrella, trail: Mountain, park: Trees, nature_spot: Trees, attraction: Camera,
+}
 
 interface PlaceCardProps {
   place: PlaceSearchResult
@@ -37,6 +41,7 @@ function StarRating({ rating, count }: { rating: number; count: number }) {
 }
 
 export function PlaceCard({ place, categoryName, coverImage }: PlaceCardProps) {
+  const TypeIcon = TYPE_ICON[place.place_type]
   const isPremium = ['starter', 'pro', 'enterprise'].includes(place.plan_type)
 
   return (
@@ -78,8 +83,8 @@ export function PlaceCard({ place, categoryName, coverImage }: PlaceCardProps) {
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
               }}
             >
-              <span aria-hidden="true" style={{ opacity: 0.16 }}>
-                <BrandMark size={84} color="#fff" />
+              <span aria-hidden="true" style={{ opacity: TypeIcon ? 0.55 : 0.16 }}>
+                {TypeIcon ? <TypeIcon size={60} strokeWidth={1.4} color="#fff" /> : <BrandMark size={84} color="#fff" />}
               </span>
             </div>
           )}

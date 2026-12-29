@@ -2,6 +2,11 @@ import type { Metadata } from 'next'
 import { Wine, Umbrella, Fish, Mountain, Waves, Palette, UtensilsCrossed, ArrowRight, type LucideIcon } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import { SeaWaves } from '@/components/layout/SeaWaves'
+import { PlaceCard } from '@/components/directory/PlaceCard'
+import { createPublicClient } from '@/lib/supabase/server'
+import type { PlaceSearchResult } from '@/modules/directory/types'
+
+export const revalidate = 300
 
 export const metadata: Metadata = {
   title: 'Turismo en Ensenada — Qué hacer, ver y disfrutar',
@@ -9,7 +14,7 @@ export const metadata: Metadata = {
 }
 
 const SECTIONS: { Icon: LucideIcon; title: string; description: string; href: string; cta: string; bg: string; highlights: string[] }[] = [
-  { Icon: Wine, title: 'Valle de Guadalupe', description: 'La capital del vino mexicano a 30 min de Ensenada. 100+ bodegas, gastronomía de autor y paisajes únicos.', href: '/negocios?categoria=vino-bodegas', cta: 'Explorar bodegas', bg: 'linear-gradient(135deg, #4C1D95, #6D28D9)', highlights: ['100+ bodegas', 'Gastronomía de autor', 'Festivales de vino', 'Glamping y cabañas'] },
+  { Icon: Wine, title: 'Valle de Guadalupe', description: 'La capital del vino mexicano a 30 min de Ensenada. 100+ bodegas, gastronomía de autor y paisajes únicos.', href: '/negocios?categoria=vino', cta: 'Explorar bodegas', bg: 'linear-gradient(135deg, #4C1D95, #6D28D9)', highlights: ['100+ bodegas', 'Gastronomía de autor', 'Festivales de vino', 'Glamping y cabañas'] },
   { Icon: Umbrella, title: 'Playas del Pacífico', description: 'Kilómetros de costa con playas para todos los gustos: urbanas, remotas y de surf.', href: '/playas', cta: 'Ver playas', bg: 'linear-gradient(135deg, #0B3C6F, #1a6fa8)', highlights: ['Playa Hermosa', 'El Faro', 'La Bufadora', 'Punta Banda'] },
   { Icon: Fish, title: 'Gastronomía', description: 'Mariscos frescos del Pacífico, tacos de pescado y la mejor langosta estilo Puerto Nuevo.', href: '/restaurantes', cta: 'Ver restaurantes', bg: 'linear-gradient(135deg, #C2410C, #ea580c)', highlights: ['Mariscos frescos', 'Tacos de pescado', 'Langosta Puerto Nuevo', 'Cocina de autor'] },
   { Icon: Mountain, title: 'Aventura y Naturaleza', description: 'Rutas de senderismo, montañas, cañones y parques naturales a pocas horas.', href: '/negocios?q=senderismo', cta: 'Buscar rutas', bg: 'linear-gradient(135deg, #065F46, #059669)', highlights: ['Sierra Juárez', 'Cañón de Guadalupe', 'Observatorio', 'Kayak y buceo'] },
@@ -17,7 +22,23 @@ const SECTIONS: { Icon: LucideIcon; title: string; description: string; href: st
   { Icon: Palette, title: 'Arte y Cultura', description: 'Museos, galerías, el Malecón histórico y una escena cultural vibrante.', href: '/noticias?categoria=cultura-news', cta: 'Más cultura', bg: 'linear-gradient(135deg, #7C3AED, #a855f7)', highlights: ['Museo de Historia', 'Malecón', 'Galerías de arte', 'Festivales'] },
 ]
 
-export default function TurismoPage() {
+async function getSights(): Promise<PlaceSearchResult[]> {
+  try {
+    const supabase = createPublicClient()
+    const lists = await Promise.all(['attraction', 'nature_spot', 'park'].map(async type => {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const { data } = await (supabase.rpc as any)('search_places', { p_query: null, p_place_type: type, p_category_id: null, p_limit: 12, p_offset: 0 })
+      return Array.isArray(data) ? (data as PlaceSearchResult[]) : []
+    }))
+    return lists.flat().slice(0, 12)
+  } catch (e) {
+    console.error('[turismo] places failed:', e)
+    return []
+  }
+}
+
+export default async function TurismoPage() {
+  const sights = await getSights()
   return (
     <div style={{ minHeight: '100vh', background: 'var(--color-surface-raised)' }}>
       <section className="sea" style={{ padding: 'clamp(2.75rem, 6vw, 4.5rem) 0 clamp(6rem, 10vw, 8rem)' }}>
@@ -59,6 +80,16 @@ export default function TurismoPage() {
           </div>
         </div>
       </section>
+      {sights.length > 0 && (
+        <section style={{ padding: '0 0 3.5rem' }}>
+          <div className="container-app">
+            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.375rem, 2.4vw, 1.75rem)', fontWeight: 800, letterSpacing: '-0.02em', color: 'var(--color-navy-600)', marginBottom: '1.75rem' }}>Lugares para visitar</h2>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '1.25rem' }}>
+              {sights.map(p => <PlaceCard key={p.id} place={p} />)}
+            </div>
+          </div>
+        </section>
+      )}
       <style>{`@media (max-width: 640px) { .tourism-card { grid-template-columns: 1fr !important; } } @media (hover: hover) { .tourism-card:hover { transform: translateY(-3px); } }`}</style>
     </div>
   )

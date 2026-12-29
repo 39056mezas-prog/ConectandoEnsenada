@@ -19,9 +19,12 @@ function Meta({ item, locale, demoLabel }: { item: NewsItem; locale: string; dem
 
 function StoryLink({ item, children }: { item: NewsItem; children: React.ReactNode }) {
   // Demo stories have no real page behind them, so they are not links.
-  return isDemo(item)
-    ? <span>{children}</span>
-    : <Link href={`/noticias/${item.slug}`} className="fp-title-link">{children}</Link>
+  if (isDemo(item)) return <span>{children}</span>
+  // Stories from other outlets open at the outlet: we only show the headline and a summary.
+  if (item.source_type === 'aggregated' && item.source_url && /^https:\/\//i.test(item.source_url)) {
+    return <a href={item.source_url} target="_blank" rel="noopener" className="fp-title-link">{children}</a>
+  }
+  return <Link href={`/noticias/${item.slug}`} className="fp-title-link">{children}</Link>
 }
 
 /** Big story: image on top, large serif headline, excerpt. */
@@ -30,7 +33,7 @@ export function LeadStory({ item, locale, demoLabel }: { item: NewsItem; locale:
   const excerpt = pickLang(item.excerpt_es, item.excerpt_en, locale)
   return (
     <article className="fp-story" style={{ display: 'grid', gap: '0.875rem' }}>
-      <StoryLink item={item}><Thumb src={item.featured_image} ratio="16 / 9" priority /></StoryLink>
+      <StoryLink item={item}><Thumb src={item.featured_image} category={item.category_slug} ratio="16 / 9" priority /></StoryLink>
       <h3 className="fp-title" style={{ fontSize: 'clamp(1.75rem, 3.6vw, 2.75rem)', fontWeight: 800 }}><StoryLink item={item}>{title}</StoryLink></h3>
       {excerpt && <p className="fp-excerpt">{excerpt}</p>}
       <Meta item={item} locale={locale} demoLabel={demoLabel} />
@@ -47,7 +50,7 @@ export function StoryRow({ item, locale, demoLabel, showThumb = true }: { item: 
         <h3 className="fp-title" style={{ fontSize: '1.1875rem' }}><StoryLink item={item}>{title}</StoryLink></h3>
         <Meta item={item} locale={locale} demoLabel={demoLabel} />
       </div>
-      {showThumb && <StoryLink item={item}><Thumb src={item.featured_image} ratio="1 / 1" /></StoryLink>}
+      {showThumb && <StoryLink item={item}><Thumb src={item.featured_image} category={item.category_slug} ratio="1 / 1" /></StoryLink>}
     </article>
   )
 }
@@ -57,7 +60,7 @@ export function StoryCard({ item, locale, demoLabel }: { item: NewsItem; locale:
   const title = pickLang(item.title_es, item.title_en, locale)
   return (
     <article className="fp-story" style={{ display: 'grid', gap: '0.625rem', alignContent: 'start' }}>
-      <StoryLink item={item}><Thumb src={item.featured_image} ratio="3 / 2" /></StoryLink>
+      <StoryLink item={item}><Thumb src={item.featured_image} category={item.category_slug} ratio="3 / 2" /></StoryLink>
       <h3 className="fp-title" style={{ fontSize: '1.25rem' }}><StoryLink item={item}>{title}</StoryLink></h3>
       <Meta item={item} locale={locale} demoLabel={demoLabel} />
     </article>

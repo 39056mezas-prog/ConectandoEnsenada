@@ -29,6 +29,9 @@ interface MapProps {
   className?: string
 }
 
+/** Place names come from the public: never put them in HTML as they are. */
+const escapeHtml = (text: string) => text.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`)
+
 export function Map({
   center = ENSENADA_CENTER,
   zoom = ENSENADA_DEFAULT_ZOOM,
@@ -163,8 +166,8 @@ export function Map({
             color: #0B1F36;
             margin: 0 0 0.25rem;
             line-height: 1.3;
-          ">${place.name}</p>
-          ${place.category ? `<p style="font-size:0.75rem;color:#3D5470;margin:0;">${place.category}</p>` : ''}
+          ">${escapeHtml(place.name)}</p>
+          ${place.category ? `<p style="font-size:0.75rem;color:#3D5470;margin:0;">${escapeHtml(place.category)}</p>` : ''}
         </div>
       `)
 
