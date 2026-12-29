@@ -28,7 +28,7 @@ begin
     raise exception 'unknown source: %', p_source;
   end if;
   -- The places list can take a minute when the map server is busy.
-  perform extensions.http_set_curlopt('CURLOPT_TIMEOUT_MSEC', '170000');
+  perform extensions.http_set_curlopt('CURLOPT_TIMEOUT_MS', '170000');
   select r.status, r.content into v_status, v_body
   from extensions.http_get('https://www.conectandoensenada.org/api/content/' || p_source) r;
   if v_status <> 200 then
@@ -43,8 +43,10 @@ $$;
 revoke all on function private.run_sync(text) from public, anon, authenticated;
 
 select cron.schedule('sync-news',   '7 * * * *',  $$select private.run_sync('news')$$);
-select cron.schedule('sync-places', '0 13 * * *', $$select private.run_sync('places')$$);
+-- Four tries a day: the map server is sometimes busy. The list itself is cached 12 h.
+select cron.schedule('sync-places', '20 1,7,13,19 * * *', $$select private.run_sync('places')$$);
 
--- Only the old Vercel job used these.
-drop function if exists public.claim_sync(text, int);
-drop table if exists directory.sync_runs;
+-- claim_sync() and directory.sync_runs (migration 18) are no longer used. They are empty and
+-- harmless; to remove them:
+--   drop function if exists public.claim_sync(text, int);
+--   drop table if exists directory.sync_runs;

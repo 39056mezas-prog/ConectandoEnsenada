@@ -4,7 +4,7 @@ import { fetchOsmPlaces } from '@/modules/directory/osm'
 
 /**
  * GET /api/content/places — today's list of places from OpenStreetMap, as JSON.
- * The database reads it once a day (migration 19, job "sync-places").
+ * The database reads it four times a day (migration 19, job "sync-places").
  * Public data, no input. Cached for 12 h so visitors can never flood OpenStreetMap;
  * a failure is not cached.
  */
