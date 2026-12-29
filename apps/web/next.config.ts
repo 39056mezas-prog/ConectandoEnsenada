@@ -26,6 +26,14 @@ const nextConfig: NextConfig = {
     ],
   },
 
+  // The English version is off: old /en links open the same page in Spanish.
+  async redirects() {
+    return [
+      { source: '/en', destination: '/', permanent: false },
+      { source: '/en/:path+', destination: '/:path+', permanent: false },
+    ]
+  },
+
   // Security headers
   async headers() {
     return [

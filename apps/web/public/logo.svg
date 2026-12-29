@@ -1,7 +1,7 @@
 <!--?xml version="1.0" encoding="UTF-8"?-->
 <svg xmlns="http://www.w3.org/2000/svg" width="1800" height="300" viewBox="0 0 1800 300" role="img" aria-labelledby="title">
 
-    <title>ConectaEnsenada.org</title>
+    <title>ConectandoEnsenada.org</title>
 
     <defs>
         <style>
@@ -75,7 +75,7 @@
 
     <!-- WORDMARK -->
     <text class="wordmark" x="255" y="165">
-        conectaensenada.org
+        conectandoensenada.org
     </text>
 
 </svg>

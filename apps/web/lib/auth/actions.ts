@@ -23,7 +23,7 @@ export type MagicLinkState = { success?: boolean; sent?: boolean; error?: string
 
 export async function signInWithMagicLink(_prev: MagicLinkState, formData: FormData): Promise<MagicLinkState> {
   const parsed = MagicLinkSchema.safeParse({ email: formData.get('email') })
-  if (!parsed.success) return { fieldError: parsed.error.issues[0]?.message ?? 'Email inválido' }
+  if (!parsed.success) return { fieldError: parsed.error.issues[0]?.message ?? 'Correo inválido' }
   const next = (formData.get('next') as string) ?? '/'
   const safeNext = next.startsWith('/') ? next : '/'
   const supabase = await createClient()

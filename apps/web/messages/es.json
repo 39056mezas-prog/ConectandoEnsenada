@@ -97,9 +97,9 @@
   "auth": {
     "sign_in": "Iniciar sesión",
     "sign_in_google": "Continuar con Google",
-    "sign_in_email": "Continuar con email",
+    "sign_in_email": "Continuar con correo",
     "sign_out": "Cerrar sesión",
-    "email_placeholder": "tu@email.com",
+    "email_placeholder": "tu@correo.com",
     "magic_link_sent": "Te enviamos un enlace a tu correo. Revisa tu bandeja de entrada.",
     "welcome_back": "Bienvenido de regreso",
     "new_account": "Crear cuenta",

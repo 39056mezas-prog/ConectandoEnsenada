@@ -21,7 +21,7 @@ export const TILE_PROVIDERS: Record<TileProvider, TileProviderConfig> = {
     styleUrl: 'https://tiles.openfreemap.org/styles/liberty',
     attribution:
       '© <a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> ' +
-      '© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> contributors',
+      '© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> y colaboradores',
     requiresKey: false,
   },
 
@@ -36,7 +36,7 @@ export const TILE_PROVIDERS: Record<TileProvider, TileProviderConfig> = {
       `https://api.maptiler.com/maps/streets-v2/style.json?key=${key ?? ''}`,
     attribution:
       '© <a href="https://www.maptiler.com/copyright/" target="_blank">MapTiler</a> ' +
-      '© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> contributors',
+      '© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> y colaboradores',
     requiresKey: true,
   },
 
@@ -50,7 +50,7 @@ export const TILE_PROVIDERS: Record<TileProvider, TileProviderConfig> = {
       `https://tiles.stadiamaps.com/styles/alidade_smooth.json${key ? `?api_key=${key}` : ''}`,
     attribution:
       '© <a href="https://stadiamaps.com/" target="_blank">Stadia Maps</a> ' +
-      '© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> contributors',
+      '© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> y colaboradores',
     requiresKey: false, // works without key for low traffic
   },
 
@@ -64,7 +64,7 @@ export const TILE_PROVIDERS: Record<TileProvider, TileProviderConfig> = {
     styleUrl: (url) =>
       url ?? 'http://localhost:8080/styles/basic-preview/style.json',
     attribution:
-      '© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> contributors',
+      '© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> y colaboradores',
     requiresKey: false,
   },
 }

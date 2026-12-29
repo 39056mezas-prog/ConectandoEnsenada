@@ -58,7 +58,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{ color: 'inherit', textDecoration: 'underline' }}
-              >OpenStreetMap</a> contributors
+              >OpenStreetMap</a> y colaboradores
             </p>
           </div>
 
