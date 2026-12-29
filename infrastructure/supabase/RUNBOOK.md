@@ -108,7 +108,7 @@ then redeploy **without** build cache.
 
 - **News**: read live from local outlets' RSS feeds (list in `apps/web/modules/news/feeds.ts`), refreshed about every
   15 minutes. We show headline + short summary + link to the outlet; never the full text or the photo.
-- **Places**: once a day the database reads `/api/content/places` (Ensenada's places from OpenStreetMap) and saves them.
+- **Places**: four times a day the database reads `/api/content/places` (Ensenada's places from OpenStreetMap) and saves them.
   It also saves the news every hour, from `/api/content/news`. The schedule lives in Supabase (migration 19, `pg_cron`),
   so no secret key is needed.
 - To fill it right now: Supabase → SQL Editor → `select private.run_sync('places');`
