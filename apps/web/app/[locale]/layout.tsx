@@ -23,9 +23,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       // apple-touch-icon.png = white pin-and-anchor mark (from favicon) on brand navy, 180x180
       apple: '/apple-touch-icon.png',
     },
-    openGraph: { type: 'website', siteName: t('site_name'), locale: locale === 'en' ? 'en_US' : 'es_MX', alternateLocale: locale === 'en' ? ['es_MX'] : ['en_US'], images: [{ url: '/og-default.png', width: 1200, height: 630, alt: t('site_name') }] },
-    twitter: { card: 'summary_large_image', images: ['/og-default.png'] },
-    alternates: { canonical: SITE_URL, languages: { 'es-MX': SITE_URL, 'en-US': `${SITE_URL}/en`, 'x-default': SITE_URL } },
+    openGraph: { type: 'website', siteName: t('site_name'), locale: 'es_MX', images: [{ url: '/og-conectando.jpg', width: 1200, height: 630, alt: t('site_name') }] },
+    twitter: { card: 'summary_large_image', images: ['/og-conectando.jpg'] },
+    alternates: { canonical: SITE_URL },
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } },
   }
 }

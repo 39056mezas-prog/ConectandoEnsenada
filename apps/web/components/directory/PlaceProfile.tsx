@@ -281,7 +281,7 @@ export function PlaceProfile({ place, locale = 'es' }: PlaceProfileProps) {
                 interactive={true}
               />
               <p style={{ fontSize: '0.6875rem', color: 'var(--color-text-tertiary)', marginTop: '0.375rem', textAlign: 'right' }}>
-                © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit' }}>OpenStreetMap</a> contributors
+                © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit' }}>OpenStreetMap</a> y colaboradores
               </p>
             </div>
           )}

@@ -68,6 +68,15 @@ export function Map({
           zoom,
           interactive,
           attributionControl: { compact: true },
+          // The library's own button labels are English unless we translate them.
+          locale: {
+            'NavigationControl.ZoomIn': 'Acercar',
+            'NavigationControl.ZoomOut': 'Alejar',
+            'AttributionControl.ToggleAttribution': 'Mostrar créditos del mapa',
+            'Map.Title': 'Mapa',
+            'Marker.Title': 'Marcador en el mapa',
+            'Popup.Close': 'Cerrar',
+          },
         })
 
         map.addControl(new NavigationControl({ showCompass: false }), 'top-right')

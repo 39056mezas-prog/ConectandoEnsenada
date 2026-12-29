@@ -92,7 +92,7 @@ export function PlaceContact({ phone, whatsapp, email, website, name_es }: Place
         <ContactButton
           href={`mailto:${email}`}
           color="var(--color-navy-500)"
-          label="Email"
+          label="Correo"
           icon={
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
               <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>

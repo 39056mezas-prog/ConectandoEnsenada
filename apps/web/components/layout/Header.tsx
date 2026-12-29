@@ -74,7 +74,7 @@ export function Header() {
     <header className="site-header" data-scrolled={scrolled}>
       <div className="container-app" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '64px', gap: '1rem' }}>
         <Link href="/" aria-label="ConectandoEnsenada.org — inicio" style={{ flexShrink: 0, display: 'flex', alignItems: 'center', borderRadius: 'var(--radius-md)' }}>
-          <BrandLogo tone="light" size={36} />
+          <BrandLogo tone="light" size={36} className="brand-logo" />
         </Link>
 
         <nav aria-label="Navegación principal" className="hidden-mobile">
@@ -157,7 +157,7 @@ export function Header() {
           </div>
         </nav>
       )}
-      <style>{'@media (min-width: 768px) { .hidden-mobile { display: flex !important; } .show-mobile { display: none !important; } } @media (max-width: 767px) { .hidden-mobile { display: none !important; } .show-mobile { display: grid !important; } }'}</style>
+      <style>{'@media (min-width: 1160px) { .hidden-mobile { display: flex !important; } .show-mobile { display: none !important; } } @media (max-width: 1159px) { .hidden-mobile { display: none !important; } .show-mobile { display: grid !important; } } @media (max-width: 379px) { .site-header .brand-logo { zoom: 0.84; } }'}</style>
     </header>
   )
 }

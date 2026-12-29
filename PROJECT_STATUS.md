@@ -27,7 +27,7 @@
 | `/contacto` | SSG+Client | 4 |
 | `/api/auth/callback` | Dynamic | 4 |
 | `/api/auth/confirm` | Dynamic | 4 |
-| `/en/*` | All above in English | — |
+| `/en/*` | Off: redirects to the same page in Spanish | — |
 
 **Pending (Sprint 5+):** `/eventos` · `/noticias` · `/empleos` · `/clasificados`
 `/senderismo` · `/bienes-raices` · `/dashboard` · `/admin`

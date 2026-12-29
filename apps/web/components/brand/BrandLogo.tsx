@@ -54,7 +54,7 @@ export function BrandLogo({ tone = 'light', size = 34, wordmark = true, classNam
       />
       {wordmark && (
         <span style={{ fontFamily: 'var(--font-display)', fontSize: size * 0.56, letterSpacing: '-0.02em', color: ink, whiteSpace: 'nowrap' }}>
-          <span style={{ fontWeight: 600 }}>conecta</span>
+          <span style={{ fontWeight: 600 }}>conectando</span>
           <span style={{ fontWeight: 800, color: accent }}>ensenada</span>
           <span style={{ fontWeight: 500, opacity: 0.7 }}>.org</span>
         </span>
