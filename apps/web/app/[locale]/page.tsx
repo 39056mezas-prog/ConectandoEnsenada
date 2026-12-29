@@ -12,7 +12,7 @@ import { Ticker } from '@/components/front/Ticker'
 import { SectionHead } from '@/components/front/SectionHead'
 import { LeadStory, StoryCard, StoryRow } from '@/components/front/Stories'
 import { FxPanel, WeatherPanel } from '@/components/front/Board'
-import { ClassifiedsEmpty, ClassifiedsGrid } from '@/components/front/Classifieds'
+import { ClassifiedsGrid } from '@/components/front/Classifieds'
 import { AdSlot } from '@/components/front/AdSlot'
 import type { PlaceSearchResult } from '@/modules/directory/types'
 
@@ -31,7 +31,7 @@ const EXPLORE: { Icon: LucideIcon; key: string; href: string }[] = [
 async function getFeaturedPlaces(): Promise<PlaceSearchResult[]> {
   try {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const { data, error } = await (createPublicClient().rpc as any)('search_places', { p_query: null, p_place_type: null, p_category_id: null, p_limit: 4, p_offset: 0 })
+    const { data, error } = await (createPublicClient().rpc as any)('search_places', { p_query: null, p_place_type: null, p_category_id: null, p_limit: 8, p_offset: 0 })
     if (error) console.error('[home] search_places error:', error.message ?? error)
     return Array.isArray(data) ? (data as PlaceSearchResult[]) : []
   } catch (e) {
@@ -112,14 +112,16 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </div>
 
-      {/* ── Classifieds ──────────────────────────────────────────────── */}
+      {/* ── Classifieds: only when there are real ads (people post these, they can't be automatic) ── */}
+      {ads.items.length > 0 && (
       <section className="fp-ads-band" aria-labelledby="ads-h">
         <div className="container-app">
           <SectionHead id="ads-h" title={t('ads_title')} href="/clasificados" linkLabel={t('ads_all')} />
-          {ads.items.length > 0 ? <ClassifiedsGrid items={ads.items} locale={locale} home /> : <ClassifiedsEmpty locale={locale} />}
+          <ClassifiedsGrid items={ads.items} locale={locale} home />
           <div style={{ marginTop: '1.75rem' }}><AdSlot locale={locale} wide /></div>
         </div>
       </section>
+      )}
 
       {/* ── Directory ────────────────────────────────────────────────── */}
       <section style={{ padding: '2.5rem 0 1rem' }} aria-labelledby="dir-h">

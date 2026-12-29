@@ -29,6 +29,8 @@ Run in this exact order:
 | `20260730000014_indexes.sql` | all indexes + FTS columns |
 | `20260730000015_functions.sql` | search, view counts, moderation |
 | `20260730000016_security_hardening.sql` | lock down helper functions |
+| `20260730000017_frontpage_feeds.sql` | public read functions for the front page |
+| `20260730000018_auto_content.sql` | automatic news and places |
 
 ### Option B — Supabase CLI (Advanced)
 
@@ -100,6 +102,16 @@ Open `https://www.conectandoensenada.org/api/health` in the browser. It must say
 If not, `env.problems` tells you exactly which Vercel variable is wrong (wrong format, secret key in the
 public slot, missing `https://`, …). Fix it in Vercel → Settings → Environment Variables (tick **Production**),
 then redeploy **without** build cache.
+
+## Automatic content
+
+- **News**: read live from local outlets' RSS feeds (list in `apps/web/modules/news/feeds.ts`), refreshed about every
+  15 minutes. We show headline + short summary + link to the outlet; never the full text or the photo.
+- **Places**: once a day Vercel opens `/api/cron/sync` (`apps/web/vercel.json`), which copies Ensenada's places from
+  OpenStreetMap and saves the day's news. Needs migration 18 and `SUPABASE_SERVICE_ROLE_KEY`.
+- To fill it right now, open `/api/cron/sync` in the browser (each source runs at most once an hour).
+- To keep the job away from a place: set `verified = true` or an `owner_id`. To hide one: `status = 'suspended'`.
+- Classifieds are NOT automatic: only people can post them. The front page shows that section once there is one.
 
 ## Publishing the first news / classifieds (until the admin panel exists)
 

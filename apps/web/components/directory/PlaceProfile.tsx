@@ -242,7 +242,7 @@ export function PlaceProfile({ place, locale = 'es' }: PlaceProfileProps) {
         {/* ── Right: Contact + Map ─────────────────────────────────────── */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
           {/* Contact card */}
-          <div
+          {(p.phone || p.whatsapp || p.email || p.website) && <div
             className="card"
             style={{ padding: '1.25rem' }}
           >
@@ -256,7 +256,7 @@ export function PlaceProfile({ place, locale = 'es' }: PlaceProfileProps) {
               website={p.website}
               name_es={p.name_es}
             />
-          </div>
+          </div>}
 
           {/* Map */}
           {hasMap && (

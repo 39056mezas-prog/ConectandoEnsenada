@@ -8,6 +8,7 @@ import { PageHero } from '@/components/layout/PageHero'
 import { PlaceCard }               from '@/components/directory/PlaceCard'
 import { DirectoryFilters }        from '@/components/directory/DirectoryFilters'
 import { DiscoverMore, NoResults } from '@/components/directory/DiscoverMore'
+import { DirectoryPager }         from '@/components/directory/DirectoryPager'
 import { PlaceCardSkeleton }       from '@/components/ui/skeleton'
 import type { PlaceSearchResult, CategoryRow } from '@/modules/directory/types'
 import { createClient } from '@/lib/supabase/client'
@@ -56,7 +57,9 @@ export default function NegociosPage() {
       const supabase = createClient()
 
       let catId: string | null = null
-      if (categoria) {
+      // Restaurants are their own place type, so this chip lists them all.
+      const food = categoria === 'restaurantes'
+      if (categoria && !food) {
         const { data: cat } = await supabase
           .from('categories')
           .select('id')
@@ -68,7 +71,7 @@ export default function NegociosPage() {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const { data } = await (supabase.rpc as any)('search_places', {
         p_query:       q || null,
-        p_place_type:  'business',
+        p_place_type:  food ? 'restaurant' : 'business',
         p_category_id: catId,
         p_limit:       PLACES_PER_PAGE,
         p_offset:      (pagina - 1) * PLACES_PER_PAGE,
@@ -149,6 +152,7 @@ export default function NegociosPage() {
                 {places.map((place) => <PlaceCard key={place.id} place={place} />)}
               </div>
             )}
+            {!loading && <DirectoryPager page={pagina} hasNext={places.length === PLACES_PER_PAGE} />}
           </div>
 
           {/* Map column */}

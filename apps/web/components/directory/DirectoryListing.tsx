@@ -7,6 +7,7 @@ import { PageHero } from '@/components/layout/PageHero'
 import { PlaceCard }               from './PlaceCard'
 import { DirectoryFilters }        from './DirectoryFilters'
 import { DiscoverMore, NoResults } from './DiscoverMore'
+import { DirectoryPager }         from '@/components/directory/DirectoryPager'
 import { PlaceCardSkeleton }       from '@/components/ui/skeleton'
 import { createClient }            from '@/lib/supabase/client'
 import type { PlaceSearchResult, CategoryRow } from '@/modules/directory/types'
@@ -89,6 +90,7 @@ export function DirectoryListing({ config }: { config: DirectoryListingConfig })
             {!loading && places.length === 0 && q && <NoResults query={q} />}
             {!loading && places.length === 0 && !q && <DiscoverMore title={config.emptyTitle} subtitle={config.emptySubtitle} contributeHref={config.contributeHref} contributeLabel={config.contributeLabel} />}
             {!loading && places.length > 0 && <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '1rem' }}>{places.map(place => <PlaceCard key={place.id} place={place} />)}</div>}
+            {!loading && <DirectoryPager page={pagina} hasNext={places.length === 24} />}
           </div>
           {mapVisible && <div style={{ position: 'sticky', top: '120px' }}><Map markers={markers} height="calc(100vh - 180px)" onMarkerClick={slug => { window.location.href = `/negocios/${slug}` }} /></div>}
         </div>
