@@ -6,6 +6,8 @@ import type { PlaceDetails } from '@/modules/directory/types'
 import { PlaceGallery } from './PlaceGallery'
 import { PlaceHours } from './PlaceHours'
 import { PlaceContact } from './PlaceContact'
+import { placePhoto } from '@/lib/photo-pick'
+import { PhotoTag } from '@/components/front/PhotoTag'
 import { VerifiedBadge, FeaturedBadge } from '@/components/ui'
 
 // Map is client-only — load without SSR
@@ -58,6 +60,8 @@ export function PlaceProfile({ place, locale = 'es' }: PlaceProfileProps) {
   const bd   = place.business_details
   const name = locale === 'en' && p.name_en ? p.name_en : p.name_es
   const desc = locale === 'en' && p.description_en ? p.description_en : p.description_es
+  // Only a photo that really is this place; example photos stay on the cards.
+  const free = place.media?.length ? null : placePhoto(p)
   const hasMap = p.latitude && p.longitude
 
   const mapMarker = hasMap
@@ -70,6 +74,14 @@ export function PlaceProfile({ place, locale = 'es' }: PlaceProfileProps) {
       {place.media && place.media.length > 0 && (
         <div style={{ marginBottom: '1.5rem' }}>
           <PlaceGallery media={place.media} placeName={p.name_es} />
+        </div>
+      )}
+
+      {free?.real && (
+        <div style={{ position: 'relative', aspectRatio: '21 / 9', minHeight: 200, marginBottom: '1.5rem', borderRadius: 'var(--radius-lg)', overflow: 'hidden' }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={free.photo.src} alt={free.photo.alt} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
+          <PhotoTag kind="real" author={free.photo.author} locale={locale} />
         </div>
       )}
 

@@ -4,6 +4,8 @@ import Image from 'next/image'
 import { MapPin, Star, BadgeCheck, Building2, UtensilsCrossed, Umbrella, Mountain, Trees, Camera, type LucideIcon } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import { BrandMark } from '@/components/brand/BrandLogo'
+import { placePhoto } from '@/lib/photo-pick'
+import { PhotoTag } from '@/components/front/PhotoTag'
 import type { PlaceSearchResult } from '@/modules/directory/types'
 
 const TYPE_ICON: Partial<Record<PlaceSearchResult['place_type'], LucideIcon>> = {
@@ -42,6 +44,7 @@ function StarRating({ rating, count }: { rating: number; count: number }) {
 
 export function PlaceCard({ place, categoryName, coverImage }: PlaceCardProps) {
   const TypeIcon = TYPE_ICON[place.place_type]
+  const free = coverImage ? null : placePhoto(place)
   const isPremium = ['starter', 'pro', 'enterprise'].includes(place.plan_type)
 
   return (
@@ -76,6 +79,12 @@ export function PlaceCard({ place, categoryName, coverImage }: PlaceCardProps) {
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               style={{ objectFit: 'cover' }}
             />
+          ) : free ? (
+            <>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={free.photo.small} alt={free.real ? free.photo.alt : ''} loading="lazy" decoding="async" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
+              <PhotoTag kind={free.real ? 'real' : 'example'} author={free.photo.author} />
+            </>
           ) : (
             <div
               style={{

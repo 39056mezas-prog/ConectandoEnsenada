@@ -5,6 +5,7 @@ import { Link } from '@/i18n/navigation'
 import { getNews, NEWS_CATEGORIES } from '@/modules/news/queries'
 import { LeadStory, StoryCard, StoryRow } from '@/components/front/Stories'
 import { SectionHead } from '@/components/front/SectionHead'
+import { storyPhotos } from '@/lib/photo-pick'
 import { AdSlot } from '@/components/front/AdSlot'
 
 const PER_PAGE = 12
@@ -36,6 +37,7 @@ export default async function NoticiasPage({ params, searchParams }: { params: P
   const showLead = page === 1 && items.length > 0
   const lead = showLead ? items[Math.max(0, items.findIndex(n => n.is_featured))] : undefined
   const rest = lead ? items.filter(n => n !== lead) : items
+  const photos = storyPhotos(lead ? [lead, ...rest] : rest)
 
   return (
     <div className="container-app" style={{ paddingTop: '1.75rem', paddingBottom: '3rem' }}>
@@ -61,15 +63,15 @@ export default async function NoticiasPage({ params, searchParams }: { params: P
         <>
           {lead && (
             <div className="fp-lead-grid" style={{ marginBottom: '2.25rem' }}>
-              <LeadStory item={lead} locale={locale} demoLabel={demoLabel} />
-              <div className="fp-rows">{rest.slice(0, 3).map(n => <StoryRow key={n.id} item={n} locale={locale} demoLabel={demoLabel} />)}</div>
+              <LeadStory item={lead} photo={photos.get(lead.id)} locale={locale} demoLabel={demoLabel} />
+              <div className="fp-rows">{rest.slice(0, 3).map(n => <StoryRow key={n.id} item={n} photo={photos.get(n.id)} locale={locale} demoLabel={demoLabel} />)}</div>
             </div>
           )}
           {(lead ? rest.slice(3) : rest).length > 0 && (
             <>
               {lead && <SectionHead title={t('more_news')} />}
               <div className="fp-cols" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(230px, 1fr))' }}>
-                {(lead ? rest.slice(3) : rest).map(n => <StoryCard key={n.id} item={n} locale={locale} demoLabel={demoLabel} />)}
+                {(lead ? rest.slice(3) : rest).map(n => <StoryCard key={n.id} item={n} photo={photos.get(n.id)} locale={locale} demoLabel={demoLabel} />)}
               </div>
             </>
           )}
