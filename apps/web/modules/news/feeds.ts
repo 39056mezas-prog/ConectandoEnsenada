@@ -17,7 +17,7 @@ interface Feed {
 
 const FEEDS: Feed[] = [
   { url: 'https://www.elimparcial.com/arc/outboundfeeds/rss/category/tij/ensenada/?outputType=xml', name: 'El Imparcial', host: 'elimparcial.com', onlyEnsenada: false },
-  { url: 'https://zetatijuana.com/tag/ensenada/feed/', name: 'Semanario ZETA', host: 'zetatijuana.com', onlyEnsenada: false },
+  { url: 'https://zetatijuana.com/feed/', name: 'Semanario ZETA', host: 'zetatijuana.com', onlyEnsenada: true },
   { url: 'https://gaceta.uabc.mx/rss.xml', name: 'Gaceta UABC', host: 'uabc.mx', onlyEnsenada: true },
   { url: 'https://todos.cicese.mx/feed', name: 'CICESE', host: 'cicese.mx', onlyEnsenada: false },
 ]

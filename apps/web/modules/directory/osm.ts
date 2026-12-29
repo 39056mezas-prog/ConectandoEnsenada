@@ -29,7 +29,11 @@ export interface OsmElement { type: 'node' | 'way' | 'relation'; id: number; lat
 
 // City, Maneadero, Punta Banda / La Bufadora, El Sauzal and Valle de Guadalupe (S, W, N, E).
 const BBOX = '31.65,-116.80,32.15,-116.45'
-const SERVERS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter']
+// Beaches are few and spread out, so look along the whole coast near the city.
+const COAST = '31.20,-117.00,32.25,-116.30'
+// The main server (overpass-api.de) turns away big clouds like the one Vercel runs on, so we use this public one.
+const SERVER = 'https://overpass.private.coffee/api/interpreter'
+const RETRY_WAIT_MS = [5_000, 15_000]
 
 type Kind = [type: PlaceType, module: string | null, category: string | null, label: string]
 const biz = (category: string, label: string): Kind => ['business', 'businesses', category, label]
@@ -40,8 +44,9 @@ const AMENITY: Record<string, Kind> = {
   bar: food('Bar'), pub: food('Bar'), ice_cream: food('Heladería'), food_court: food('Zona de comida'),
   pharmacy: biz('salud', 'Farmacia'), clinic: biz('salud', 'Clínica'), hospital: biz('salud', 'Hospital'),
   doctors: biz('salud', 'Consultorio médico'), dentist: biz('salud', 'Dentista'), veterinary: biz('salud', 'Veterinaria'),
-  school: biz('educacion', 'Escuela'), college: biz('educacion', 'Escuela'), university: biz('educacion', 'Universidad'),
-  kindergarten: biz('educacion', 'Preescolar'), library: biz('educacion', 'Biblioteca'), language_school: biz('educacion', 'Escuela de idiomas'),
+  // No schools / preschools: hundreds of bulk-imported entries with broken names would bury everything else.
+  college: biz('educacion', 'Escuela'), university: biz('educacion', 'Universidad'),
+  library: biz('educacion', 'Biblioteca'), language_school: biz('educacion', 'Escuela de idiomas'),
   fuel: biz('automotriz', 'Gasolinera'), car_wash: biz('automotriz', 'Autolavado'), car_rental: biz('automotriz', 'Renta de autos'),
   bank: biz('finanzas', 'Banco'), bureau_de_change: biz('finanzas', 'Casa de cambio'),
   cinema: biz('entretenimiento', 'Cine'), theatre: biz('entretenimiento', 'Teatro'), nightclub: biz('entretenimiento', 'Club nocturno'),
@@ -78,7 +83,7 @@ const has = (table: Record<string, Kind>, key: string | undefined) =>
 
 function kindOf(t: Tags): Kind | undefined {
   if (t.craft === 'winery' || t.shop === 'winery') return WINERY
-  if (t.natural === 'beach') return ['beach', null, null, 'Playa']
+  if (t.natural === 'beach' || t.leisure === 'beach_resort') return ['beach', null, null, 'Playa']
   if (t.leisure === 'park') return ['park', null, null, 'Parque']
   if (t.leisure === 'nature_reserve') return ['nature_spot', null, null, 'Reserva natural']
   if (t.leisure === 'fitness_centre' || t.leisure === 'sports_centre') return biz('salud', 'Gimnasio y deporte')
@@ -101,6 +106,7 @@ function webUrl(raw: string | undefined): string | null {
   if (!v) return null
   try {
     const u = new URL(/^https?:\/\//i.test(v) ? v : `https://${v}`)
+    if (/(^|\.)(facebook|instagram)\.com$/.test(u.hostname) && u.pathname === '/') return null // no real page
     return /^https?:$/.test(u.protocol) && u.hostname.includes('.') ? u.toString().slice(0, 300) : null
   } catch {
     return null
@@ -122,6 +128,7 @@ export function toPlace(el: OsmElement): OsmPlaceRow | null {
   if (t.access === 'private' || t.disused === 'yes' || t.abandoned === 'yes') return null
 
   const [place_type, category_module, category_slug, label] = kind
+  if (name.includes('\uFFFD') || slugify(name) === slugify(label)) return null // broken or just "Cafetería"
   const osm_id = `${el.type[0]}${el.id}`
   const extra = place_type === 'restaurant' ? cuisines(t.cuisine) : ''
   const neighborhood = text(t['addr:suburb'] ?? t['addr:neighbourhood'], 100)
@@ -141,32 +148,37 @@ const QUERY = `[out:json][timeout:50][bbox:${BBOX}];
   nwr[name][shop];
   nwr[name][tourism~"^(${Object.keys(TOURISM).join('|')})$"];
   nwr[name][craft=winery];
-  nwr[name][natural=beach];
+  nwr[name][natural=beach](${COAST});
+  nwr[name][leisure=beach_resort](${COAST});
   nwr[name][leisure~"^(park|nature_reserve|fitness_centre|sports_centre)$"];
 );
 out center tags;`
 
-/** Throws if no server gives a complete answer, so a bad day never empties the directory. */
+async function askOverpass(): Promise<OsmPlaceRow[]> {
+  const res = await fetch(SERVER, {
+    method: 'POST',
+    headers: { Accept: 'application/json', 'User-Agent': 'city-directory-sync/1.0' },
+    body: new URLSearchParams({ data: QUERY }),
+    cache: 'no-store',
+    signal: AbortSignal.timeout(45_000),
+  })
+  if (!res.ok) throw new Error(`HTTP ${res.status}`)
+  const json = (await res.json()) as { elements?: OsmElement[]; remark?: string }
+  if (json.remark) throw new Error(json.remark) // Overpass reports timeouts here with HTTP 200
+  const rows = (json.elements ?? []).map(toPlace).filter(r => r !== null)
+  if (rows.length === 0) throw new Error('empty answer')
+  return rows
+}
+
+/** Tries three times (the public server is often busy). Throws if none works, so a bad day never empties the directory. */
 export async function fetchOsmPlaces(): Promise<OsmPlaceRow[]> {
-  const errors: string[] = []
-  for (const server of SERVERS) {
+  for (const wait of RETRY_WAIT_MS) {
     try {
-      const res = await fetch(server, {
-        method: 'POST',
-        headers: { Accept: 'application/json', 'User-Agent': 'city-directory-sync/1.0' },
-        body: new URLSearchParams({ data: QUERY }),
-        cache: 'no-store',
-        signal: AbortSignal.timeout(55_000),
-      })
-      if (!res.ok) throw new Error(`HTTP ${res.status}`)
-      const json = (await res.json()) as { elements?: OsmElement[]; remark?: string }
-      if (json.remark) throw new Error(json.remark) // Overpass reports timeouts here with HTTP 200
-      const rows = (json.elements ?? []).map(toPlace).filter(r => r !== null)
-      if (rows.length === 0) throw new Error('empty answer')
-      return rows
+      return await askOverpass()
     } catch (e) {
-      errors.push(`${new URL(server).host}: ${e instanceof Error ? e.message : String(e)}`)
+      console.warn('[osm] retrying:', e instanceof Error ? e.message : e)
+      await new Promise(done => setTimeout(done, wait))
     }
   }
-  throw new Error(errors.join(' | '))
+  return askOverpass()
 }
