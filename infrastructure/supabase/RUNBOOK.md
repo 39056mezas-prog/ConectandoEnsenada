@@ -31,6 +31,7 @@ Run in this exact order:
 | `20260730000016_security_hardening.sql` | lock down helper functions |
 | `20260730000017_frontpage_feeds.sql` | public read functions for the front page |
 | `20260730000018_auto_content.sql` | automatic news and places |
+| `20260730000019_scheduled_sync.sql` | the database fetches news and places on a schedule |
 
 ### Option B — Supabase CLI (Advanced)
 
@@ -107,9 +108,10 @@ then redeploy **without** build cache.
 
 - **News**: read live from local outlets' RSS feeds (list in `apps/web/modules/news/feeds.ts`), refreshed about every
   15 minutes. We show headline + short summary + link to the outlet; never the full text or the photo.
-- **Places**: once a day Vercel opens `/api/cron/sync` (`apps/web/vercel.json`), which copies Ensenada's places from
-  OpenStreetMap and saves the day's news. Needs migration 18 and `SUPABASE_SERVICE_ROLE_KEY`.
-- To fill it right now, open `/api/cron/sync` in the browser (each source runs at most once an hour).
+- **Places**: once a day the database reads `/api/content/places` (Ensenada's places from OpenStreetMap) and saves them.
+  It also saves the news every hour, from `/api/content/news`. The schedule lives in Supabase (migration 19, `pg_cron`),
+  so no secret key is needed.
+- To fill it right now: Supabase → SQL Editor → `select private.run_sync('places');`
 - To keep the job away from a place: set `verified = true` or an `owner_id`. To hide one: `status = 'suspended'`.
 - Classifieds are NOT automatic: only people can post them. The front page shows that section once there is one.
 
