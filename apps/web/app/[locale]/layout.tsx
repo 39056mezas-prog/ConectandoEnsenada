@@ -23,8 +23,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       // apple-touch-icon.png = white pin-and-anchor mark (from favicon) on brand navy, 180x180
       apple: '/apple-touch-icon.png',
     },
-    openGraph: { type: 'website', siteName: t('site_name'), locale: 'es_MX', images: [{ url: '/og-conectando.png', width: 1200, height: 630, alt: t('site_name') }] },
-    twitter: { card: 'summary_large_image', images: ['/og-conectando.png'] },
+    openGraph: { type: 'website', siteName: t('site_name'), locale: 'es_MX', images: [{ url: '/og-conectando.jpg', width: 1200, height: 630, alt: t('site_name') }] },
+    twitter: { card: 'summary_large_image', images: ['/og-conectando.jpg'] },
     alternates: { canonical: SITE_URL },
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } },
   }
