@@ -13,6 +13,7 @@ import { SectionHead } from '@/components/front/SectionHead'
 import { LeadStory, StoryCard, StoryRow } from '@/components/front/Stories'
 import { FxPanel, WeatherPanel } from '@/components/front/Board'
 import { ClassifiedsGrid } from '@/components/front/Classifieds'
+import { storyPhotos } from '@/lib/photo-pick'
 import { AdSlot } from '@/components/front/AdSlot'
 import type { PlaceSearchResult } from '@/modules/directory/types'
 
@@ -61,6 +62,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const secondary = rest.slice(0, 3)
   const more = rest.slice(3, 9)
   const demoLabel = t('demo_tag')
+  const photos = storyPhotos([...(lead ? [lead] : []), ...secondary, ...more])
   const showDemoBanner = news.demo || ads.demo
 
   return (
@@ -79,9 +81,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <SectionHead id="news-h" title={t('news_title')} href="/noticias" linkLabel={t('news_all')} />
             {lead ? (
               <div className="fp-lead-grid">
-                <LeadStory item={lead} locale={locale} demoLabel={demoLabel} />
+                <LeadStory item={lead} photo={photos.get(lead.id)} locale={locale} demoLabel={demoLabel} />
                 <div className="fp-rows">
-                  {secondary.map(n => <StoryRow key={n.id} item={n} locale={locale} demoLabel={demoLabel} />)}
+                  {secondary.map(n => <StoryRow key={n.id} item={n} photo={photos.get(n.id)} locale={locale} demoLabel={demoLabel} />)}
                 </div>
               </div>
             ) : (
@@ -105,7 +107,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <section className="fp-more" aria-labelledby="more-h">
               <SectionHead id="more-h" title={t('more_news')} href="/noticias" linkLabel={t('news_all')} />
               <div className="fp-cols" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))' }}>
-                {more.map(n => <StoryCard key={n.id} item={n} locale={locale} demoLabel={demoLabel} />)}
+                {more.map(n => <StoryCard key={n.id} item={n} photo={photos.get(n.id)} locale={locale} demoLabel={demoLabel} />)}
               </div>
             </section>
           )}

@@ -4,6 +4,8 @@ import { Link } from '@/i18n/navigation'
 import { SeaWaves } from '@/components/layout/SeaWaves'
 import { PlaceCard } from '@/components/directory/PlaceCard'
 import { createPublicClient } from '@/lib/supabase/server'
+import { PhotoTag } from '@/components/front/PhotoTag'
+import { PHOTOS, type PhotoId } from '@/lib/photos'
 import type { PlaceSearchResult } from '@/modules/directory/types'
 
 export const revalidate = 300
@@ -13,13 +15,13 @@ export const metadata: Metadata = {
   description: 'Guía completa de turismo en Ensenada: playas, vino, gastronomía, aventura y cultura.',
 }
 
-const SECTIONS: { Icon: LucideIcon; title: string; description: string; href: string; cta: string; bg: string; highlights: string[] }[] = [
-  { Icon: Wine, title: 'Valle de Guadalupe', description: 'La capital del vino mexicano a 30 min de Ensenada. 100+ bodegas, gastronomía de autor y paisajes únicos.', href: '/negocios?categoria=vino', cta: 'Explorar bodegas', bg: 'linear-gradient(135deg, #4C1D95, #6D28D9)', highlights: ['100+ bodegas', 'Gastronomía de autor', 'Festivales de vino', 'Glamping y cabañas'] },
-  { Icon: Umbrella, title: 'Playas del Pacífico', description: 'Kilómetros de costa con playas para todos los gustos: urbanas, remotas y de surf.', href: '/playas', cta: 'Ver playas', bg: 'linear-gradient(135deg, #0B3C6F, #1a6fa8)', highlights: ['Playa Hermosa', 'El Faro', 'La Bufadora', 'Punta Banda'] },
-  { Icon: Fish, title: 'Gastronomía', description: 'Mariscos frescos del Pacífico, tacos de pescado y la mejor langosta estilo Puerto Nuevo.', href: '/restaurantes', cta: 'Ver restaurantes', bg: 'linear-gradient(135deg, #C2410C, #ea580c)', highlights: ['Mariscos frescos', 'Tacos de pescado', 'Langosta Puerto Nuevo', 'Cocina de autor'] },
-  { Icon: Mountain, title: 'Aventura y Naturaleza', description: 'Rutas de senderismo, montañas, cañones y parques naturales a pocas horas.', href: '/negocios?q=senderismo', cta: 'Buscar rutas', bg: 'linear-gradient(135deg, #065F46, #059669)', highlights: ['Sierra Juárez', 'Cañón de Guadalupe', 'Observatorio', 'Kayak y buceo'] },
-  { Icon: Waves, title: 'Vida Marina', description: 'Avistamiento de ballenas, lobos marinos, delfines y La Bufadora, el géiser marino más grande de América.', href: '/turismo', cta: 'Explorar', bg: 'linear-gradient(135deg, #0E7490, #0891b2)', highlights: ['Avistamiento de ballenas', 'La Bufadora', 'Buceo', 'Pesca deportiva'] },
-  { Icon: Palette, title: 'Arte y Cultura', description: 'Museos, galerías, el Malecón histórico y una escena cultural vibrante.', href: '/noticias?categoria=cultura-news', cta: 'Más cultura', bg: 'linear-gradient(135deg, #7C3AED, #a855f7)', highlights: ['Museo de Historia', 'Malecón', 'Galerías de arte', 'Festivales'] },
+const SECTIONS: { Icon: LucideIcon; title: string; description: string; href: string; cta: string; bg: string; highlights: string[]; photo: PhotoId }[] = [
+  { Icon: Wine, title: 'Valle de Guadalupe', photo: 'vino-2', description: 'La capital del vino mexicano a 30 min de Ensenada. 100+ bodegas, gastronomía de autor y paisajes únicos.', href: '/negocios?categoria=vino', cta: 'Explorar bodegas', bg: 'linear-gradient(135deg, #4C1D95, #6D28D9)', highlights: ['100+ bodegas', 'Gastronomía de autor', 'Festivales de vino', 'Glamping y cabañas'] },
+  { Icon: Umbrella, title: 'Playas del Pacífico', photo: 'playa-el-faro', description: 'Kilómetros de costa con playas para todos los gustos: urbanas, remotas y de surf.', href: '/playas', cta: 'Ver playas', bg: 'linear-gradient(135deg, #0B3C6F, #1a6fa8)', highlights: ['Playa Hermosa', 'El Faro', 'La Bufadora', 'Punta Banda'] },
+  { Icon: Fish, title: 'Gastronomía', photo: 'taco-1', description: 'Mariscos frescos del Pacífico, tacos de pescado y la mejor langosta estilo Puerto Nuevo.', href: '/restaurantes', cta: 'Ver restaurantes', bg: 'linear-gradient(135deg, #C2410C, #ea580c)', highlights: ['Mariscos frescos', 'Tacos de pescado', 'Langosta Puerto Nuevo', 'Cocina de autor'] },
+  { Icon: Mountain, title: 'Aventura y Naturaleza', photo: 'estero', description: 'Rutas de senderismo, montañas, cañones y parques naturales a pocas horas.', href: '/negocios?q=senderismo', cta: 'Buscar rutas', bg: 'linear-gradient(135deg, #065F46, #059669)', highlights: ['Sierra Juárez', 'Cañón de Guadalupe', 'Observatorio', 'Kayak y buceo'] },
+  { Icon: Waves, title: 'Vida Marina', photo: 'bufadora', description: 'Avistamiento de ballenas, lobos marinos, delfines y La Bufadora, el géiser marino más grande de América.', href: '/turismo', cta: 'Explorar', bg: 'linear-gradient(135deg, #0E7490, #0891b2)', highlights: ['Avistamiento de ballenas', 'La Bufadora', 'Buceo', 'Pesca deportiva'] },
+  { Icon: Palette, title: 'Arte y Cultura', photo: 'riviera', description: 'Museos, galerías, el Malecón histórico y una escena cultural vibrante.', href: '/noticias?categoria=cultura-news', cta: 'Más cultura', bg: 'linear-gradient(135deg, #7C3AED, #a855f7)', highlights: ['Museo de Historia', 'Malecón', 'Galerías de arte', 'Festivales'] },
 ]
 
 async function getSights(): Promise<PlaceSearchResult[]> {
@@ -59,8 +61,8 @@ export default async function TurismoPage() {
         <div className="container-app">
           <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.375rem, 2.4vw, 1.75rem)', fontWeight: 800, letterSpacing: '-0.02em', color: 'var(--color-navy-600)', marginBottom: '1.75rem' }}>Qué hacer en Ensenada</h2>
           <div style={{ display: 'grid', gap: '1.5rem' }}>
-            {SECTIONS.map(({ Icon, title, description, href, cta, bg, highlights }) => (
-              <div key={title} style={{ display: 'grid', gridTemplateColumns: '280px 1fr', background: 'var(--color-surface)', borderRadius: 'var(--radius-xl)', overflow: 'hidden', border: '1px solid var(--color-border)' }} className="tourism-card card">
+            {SECTIONS.map(({ Icon, title, description, href, cta, bg, highlights, photo }) => (
+              <div key={title} style={{ display: 'grid', gridTemplateColumns: '280px 1fr 260px', background: 'var(--color-surface)', borderRadius: 'var(--radius-xl)', overflow: 'hidden', border: '1px solid var(--color-border)' }} className="tourism-card card">
                 <div style={{ background: bg, padding: '2rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', position: 'relative', overflow: 'hidden', boxShadow: 'var(--shadow-inset-top)' }}>
                   <Icon aria-hidden="true" size={170} strokeWidth={1} style={{ position: 'absolute', right: -34, bottom: -34, color: 'rgb(255 255 255 / 0.14)' }} />
                   <div style={{ position: 'relative' }}>
@@ -74,6 +76,11 @@ export default async function TurismoPage() {
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
                     {highlights.map(h => <span key={h} style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--color-navy-600)', background: 'var(--color-navy-50)', padding: '0.25rem 0.75rem', borderRadius: 'var(--radius-full)', border: '1px solid var(--color-navy-100)' }}>{h}</span>)}
                   </div>
+                </div>
+                <div style={{ position: 'relative', minHeight: 170 }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={PHOTOS[photo].small} alt={PHOTOS[photo].alt} loading="lazy" decoding="async" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
+                  <PhotoTag kind="real" author={PHOTOS[photo].author} />
                 </div>
               </div>
             ))}
@@ -90,7 +97,7 @@ export default async function TurismoPage() {
           </div>
         </section>
       )}
-      <style>{`@media (max-width: 640px) { .tourism-card { grid-template-columns: 1fr !important; } } @media (hover: hover) { .tourism-card:hover { transform: translateY(-3px); } }`}</style>
+      <style>{`@media (max-width: 860px) { .tourism-card { grid-template-columns: 1fr !important; } } @media (hover: hover) { .tourism-card:hover { transform: translateY(-3px); } }`}</style>
     </div>
   )
 }

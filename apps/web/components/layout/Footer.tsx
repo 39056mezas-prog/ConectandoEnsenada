@@ -16,6 +16,7 @@ const LEGAL_LINKS = [
   { label: 'Privacidad',   href: '/privacidad'  },
   { label: 'Términos',     href: '/terminos'    },
   { label: 'Contacto',     href: '/contacto'    },
+  { label: 'Créditos de fotos', href: '/creditos' },
 ]
 
 export function Footer() {
