@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-export const metadata: Metadata = { title: 'Términos de Servicio — ConectandoEnsenada.org' }
+export const metadata: Metadata = { title: 'Términos de Servicio', alternates: { canonical: '/terminos' } }
 function S({ title, children }: { title: string; children: React.ReactNode }) {
   return <div style={{ marginBottom: '2rem' }}><h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.125rem', fontWeight: 700, color: 'var(--color-navy-600)', marginBottom: '0.875rem', paddingBottom: '0.5rem', borderBottom: '1px solid var(--color-border)' }}>{title}</h2>{children}</div>
 }

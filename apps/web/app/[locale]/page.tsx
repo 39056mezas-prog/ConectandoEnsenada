@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { Building2, UtensilsCrossed, Palmtree, Umbrella, Newspaper, Package, Plus, type LucideIcon } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
@@ -19,6 +20,12 @@ import type { PlaceSearchResult } from '@/modules/directory/types'
 
 // ISR: the page is rebuilt at most every 5 minutes; live data (fx / weather) has its own, longer cache.
 export const revalidate = 300
+
+export const metadata: Metadata = {
+  title: { absolute: 'ConectandoEnsenada.org — Noticias, negocios y clasificados de Ensenada, B.C.' },
+  description: 'Noticias locales, directorio de negocios y restaurantes, clasificados, clima y tipo de cambio en Ensenada, Baja California.',
+  alternates: { canonical: '/' },
+}
 
 const EXPLORE: { Icon: LucideIcon; key: string; href: string }[] = [
   { Icon: Newspaper,       key: 'news',        href: '/noticias' },

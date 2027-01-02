@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<P> }): Prom
   const { slug } = await params
   const a = await getClassified(slug)
   if (!a) return {}
-  return { title: a.title, description: a.description?.slice(0, 160) ?? undefined, openGraph: { images: a.photos[0] ? [{ url: a.photos[0] }] : undefined } }
+  return { title: a.title, description: a.description?.slice(0, 160) ?? undefined, alternates: { canonical: `/clasificados/${slug}` }, openGraph: { images: a.photos[0] ? [{ url: a.photos[0] }] : undefined } }
 }
 
 const digits = (s: string) => s.replace(/[^\d+]/g, '')
