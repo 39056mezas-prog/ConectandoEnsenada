@@ -10,6 +10,7 @@ import { getClassifieds } from '@/modules/classifieds/queries'
 import { PlaceCard } from '@/components/directory/PlaceCard'
 import { Dateline } from '@/components/front/Dateline'
 import { Ticker } from '@/components/front/Ticker'
+import { WindyMap } from '@/components/front/WindyMap'
 import { SectionHead } from '@/components/front/SectionHead'
 import { LeadStory, StoryCard, StoryRow } from '@/components/front/Stories'
 import { FxPanel, WeatherPanel } from '@/components/front/Board'
@@ -76,6 +77,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     <div style={{ background: 'var(--color-surface)' }}>
       <Dateline locale={locale} />
       <Ticker locale={locale} fx={fx} wx={wx} sea={sea} />
+
+      <WindyMap locale={locale} />
 
       {showDemoBanner && (
         <p role="note" className="fp-small" style={{ background: 'var(--color-cyan-50)', color: 'var(--color-navy-800)', textAlign: 'center', padding: '0.5rem 1rem', fontWeight: 700 }}>{t('demo_banner')}</p>
