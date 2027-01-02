@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { PHOTOS } from '@/lib/photos'
 
-export const metadata: Metadata = { title: 'Créditos de las fotos', description: 'Autores y licencias de las fotos de ConectandoEnsenada.org.' }
+export const metadata: Metadata = { title: 'Créditos de las fotos', description: 'Autores y licencias de las fotos de ConectandoEnsenada.org.', alternates: { canonical: '/creditos' } }
 
 const link = { color: 'var(--color-cyan-700)', fontWeight: 700 }
 

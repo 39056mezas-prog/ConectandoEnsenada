@@ -1,5 +1,15 @@
 # Changelog — ConectandoEnsenada.org
 
+## [Unreleased] — Google can index every page
+
+### Fixed
+- **Every page told Google it was a copy of the home page**: the canonical URL was set in the shared layout, so `/noticias`, `/negocios`, `/turismo` and the rest inherited it. Each page now sets its own.
+- `/negocios` and `/contacto` had no title or description of their own.
+
+### Added
+- `/robots.txt` and `/sitemap.xml` (both returned 404). The sitemap lists the sections and every active place, because the directory list loads in the browser and Google had no links to follow.
+- `noindex` on login, sign-up, password recovery, profile and the add-a-business form.
+
 ## [Unreleased] — Login fix + Vercel Web Analytics
 
 ### Fixed

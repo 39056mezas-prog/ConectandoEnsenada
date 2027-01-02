@@ -12,7 +12,7 @@ type SP = { categoria?: string; q?: string; pagina?: string }
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'front' })
-  return { title: t('ads_page_title'), description: t('ads_page_desc') }
+  return { title: t('ads_page_title'), description: t('ads_page_desc'), alternates: { canonical: '/clasificados' } }
 }
 
 export default async function ClasificadosPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<SP> }) {

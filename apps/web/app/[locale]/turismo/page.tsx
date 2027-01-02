@@ -13,6 +13,7 @@ export const revalidate = 300
 export const metadata: Metadata = {
   title: 'Turismo en Ensenada — Qué hacer, ver y disfrutar',
   description: 'Guía completa de turismo en Ensenada: playas, vino, gastronomía, aventura y cultura.',
+  alternates: { canonical: '/turismo' },
 }
 
 const SECTIONS: { Icon: LucideIcon; title: string; description: string; href: string; cta: string; bg: string; highlights: string[]; photo: PhotoId }[] = [

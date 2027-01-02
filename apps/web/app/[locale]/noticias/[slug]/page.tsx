@@ -21,6 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<P> }): Prom
   const description = a.seo_description ?? pickLang(a.excerpt_es, a.excerpt_en, locale) ?? undefined
   return {
     title, description,
+    alternates: { canonical: `/noticias/${slug}` },
     openGraph: { type: 'article', title, description, publishedTime: a.published_at, images: a.featured_image ? [{ url: a.featured_image }] : undefined },
   }
 }

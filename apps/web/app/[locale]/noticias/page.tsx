@@ -14,7 +14,7 @@ type SP = { categoria?: string; pagina?: string }
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'front' })
-  return { title: t('news_page_title'), description: t('news_page_desc') }
+  return { title: t('news_page_title'), description: t('news_page_desc'), alternates: { canonical: '/noticias' } }
 }
 
 export default async function NoticiasPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<SP> }) {

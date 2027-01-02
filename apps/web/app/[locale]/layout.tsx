@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     },
     openGraph: { type: 'website', siteName: t('site_name'), locale: 'es_MX', images: [{ url: '/og-conectando.jpg', width: 1200, height: 630, alt: t('site_name') }] },
     twitter: { card: 'summary_large_image', images: ['/og-conectando.jpg'] },
-    alternates: { canonical: SITE_URL },
+    // No canonical here: child pages would inherit it and all claim to be the home page. Each page sets its own.
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } },
   }
 }

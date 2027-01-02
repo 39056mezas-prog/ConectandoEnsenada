@@ -3,7 +3,7 @@ import { Link } from '@/i18n/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { ProfileForm } from './ProfileForm'
 
-export const metadata = { title: 'Mi perfil' }
+export const metadata = { title: 'Mi perfil', robots: { index: false } }
 
 export default async function PerfilPage() {
   const supabase = await createClient()
