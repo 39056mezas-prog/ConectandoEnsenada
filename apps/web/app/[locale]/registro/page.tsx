@@ -18,7 +18,7 @@ export default function RegistroPage() {
       <div style={{ textAlign: 'center', padding: '1rem 0' }}>
         <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>🎉</div>
         <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.375rem', fontWeight: 800, color: 'var(--color-navy-600)', marginBottom: '0.5rem' }}>¡Bienvenido!</h2>
-        <p style={{ color: 'var(--color-text-secondary)', lineHeight: 1.6 }}>Revisa tu correo y haz clic en el enlace de activación.</p>
+        <p style={{ color: 'var(--color-text-secondary)', lineHeight: 1.6 }}>Revisa tu correo y abre el enlace de activación en este mismo navegador.</p>
       </div>
     </AuthShell>
   )

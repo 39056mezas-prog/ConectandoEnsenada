@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages, getTranslations } from 'next-intl/server'
 import { notFound } from 'next/navigation'
+import { Analytics } from '@vercel/analytics/next'
 import { routing } from '@/i18n/routing'
 import { getSiteUrl } from '@/lib/site-url'
 import { Header } from '@/components/layout/Header'
@@ -46,6 +47,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
           <main style={{ flex: 1 }}>{children}</main>
           <Footer />
         </NextIntlClientProvider>
+        <Analytics />
       </body>
     </html>
   )
