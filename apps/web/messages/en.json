@@ -167,6 +167,8 @@
     "conv_label": "Converter",
     "conv_usd": "Dollars (USD)",
     "conv_mxn": "Pesos (MXN)",
+    "windy_open": "Open the map on Windy.com",
+    "windy_frame": "Animated wind and weather map of Ensenada, by Windy.com",
     "wx_title": "Weather",
     "wx_unavailable": "The weather is unavailable right now.",
     "feels": "Feels like",

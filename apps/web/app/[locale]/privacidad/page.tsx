@@ -8,7 +8,7 @@ export default function PrivacidadPage() {
     <div style={{ minHeight: '100vh', background: 'var(--color-surface-raised)', paddingBlock: '3rem' }}>
       <div className="container-app" style={{ maxWidth: '740px' }}>
         <div className="card" style={{ padding: '2.5rem 2rem' }}>
-          <p style={{ fontSize: '0.8125rem', color: 'var(--color-text-tertiary)', marginBottom: '0.5rem' }}>Última actualización: 1 de agosto de 2026</p>
+          <p style={{ fontSize: '0.8125rem', color: 'var(--color-text-tertiary)', marginBottom: '0.5rem' }}>Última actualización: 2 de enero de 2027</p>
           <h1 style={{ fontFamily: 'var(--font-display)', fontSize: '2rem', fontWeight: 800, color: 'var(--color-navy-600)', marginBottom: '2rem' }}>Aviso de Privacidad</h1>
           <div style={{ fontSize: '0.9375rem', lineHeight: 1.75, color: 'var(--color-text-secondary)' }}>
             <S title="1. Responsable del tratamiento">
@@ -39,6 +39,7 @@ export default function PrivacidadPage() {
             </S>
             <S title="6. Cookies">
               <p>Usamos cookies técnicas de sesión y Vercel Web Analytics (sin cookies de rastreo, datos anónimos).</p>
+              <p>La portada muestra un mapa del clima de Windy.com. Al cargarlo, su navegador se conecta con Windy, que recibe datos técnicos como su dirección IP y aplica su propia política de privacidad.</p>
             </S>
             <S title="7. Retención">
               <p>Conservamos sus datos mientras su cuenta esté activa. Al eliminarla, sus datos se borran en 30 días.</p>

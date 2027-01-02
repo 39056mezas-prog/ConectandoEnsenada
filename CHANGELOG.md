@@ -1,5 +1,10 @@
 # Changelog — ConectandoEnsenada.org
 
+## [Unreleased] — Live weather map
+
+### Added
+- Small live Windy map inside the "Clima" box on the front page. Nothing else on the page moved. Privacy page updated to mention it. Windy's free widget is for media sites, not commercial ones: check its terms before selling ads.
+
 ## [Unreleased] — Google can index every page
 
 ### Fixed

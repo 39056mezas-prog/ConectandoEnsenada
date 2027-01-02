@@ -31,6 +31,18 @@ export async function FxPanel({ locale, fx }: { locale: string; fx: FxSnapshot |
   )
 }
 
+// Same view as https://www.windy.com/?31.815,-116.606,5
+// Windy's free widget is for media sites, not commercial ones, and its logo must stay visible and
+// clickable: do not cover or crop the iframe. https://account.windy.com/agreements/windy-terms-of-use (8.4)
+const VIEW = { lat: '31.815', lon: '-116.606', zoom: '5' } as const
+
+const WINDY_PAGE = `https://www.windy.com/?${VIEW.lat},${VIEW.lon},${VIEW.zoom}`
+const WINDY_EMBED = `https://embed.windy.com/embed.html?${new URLSearchParams({
+  type: 'map', location: 'coordinates', ...VIEW,
+  overlay: 'wind', product: 'ecmwf', level: 'surface',
+  metricWind: 'km/h', metricTemp: '°C', metricRain: 'mm',
+})}`
+
 export async function WeatherPanel({ locale, wx, sea }: { locale: string; wx: WeatherSnapshot | null; sea: MarineSnapshot | null }) {
   const t = await getTranslations({ locale, namespace: 'front' })
   return (
@@ -68,6 +80,8 @@ export async function WeatherPanel({ locale, wx, sea }: { locale: string; wx: We
           </ol>
         </>
       )}
+      <iframe className="fp-windy" src={WINDY_EMBED} title={t('windy_frame')} loading="lazy" />
+      <a className="fp-small" href={WINDY_PAGE} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--color-cyan-700)', fontWeight: 700 }}>{t('windy_open')}</a>
       {sea && (
         <>
           <hr />
