@@ -5,6 +5,9 @@
 ### Fixed
 - **Email login never finished**: the email link returns `?code=`, but `/api/auth/confirm` only read `?token_hash=`, so every sign-in was dropped. Both auth routes now share `lib/auth/complete-sign-in.ts` and accept either form. A link opened in a different browser now says so.
 
+### Changed
+- Google sign-in button hidden: the provider is off in Supabase, so it led to a raw error page. Set `NEXT_PUBLIC_GOOGLE_LOGIN=1` in Vercel and redeploy to show it again.
+
 ### Added
 - Vercel Web Analytics (page views and referrers). Privacy page updated to match.
 
