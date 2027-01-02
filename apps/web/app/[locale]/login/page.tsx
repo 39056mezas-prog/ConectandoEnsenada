@@ -4,6 +4,7 @@ import { useSearchParams } from 'next/navigation'
 import { Link } from '@/i18n/navigation'
 import { signInWithGoogle, signInWithMagicLink } from '@/lib/auth/actions'
 import type { MagicLinkState } from '@/lib/auth/actions'
+import { GOOGLE_LOGIN } from '@/lib/auth/config'
 import { AuthShell, Divider, GoogleIcon, authInputStyle } from '@/components/auth/AuthShell'
 
 const INIT: MagicLinkState = {}
@@ -32,12 +33,14 @@ export default function LoginPage() {
   return (
     <AuthShell title="Iniciar sesión" subtitle="Bienvenido a ConectandoEnsenada.org">
       {errKey && ERR[errKey] && <div style={{ padding: '0.75rem 1rem', background: '#FEF2F2', border: '1px solid #FCA5A5', borderRadius: 'var(--radius-lg)', fontSize: '0.875rem', color: '#991B1B', marginBottom: '1.25rem' }}>{ERR[errKey]}</div>}
+      {GOOGLE_LOGIN && <>
       <form action={async () => { await signInWithGoogle(next) }}>
         <button type="submit" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', padding: '0.6875rem 1rem', borderRadius: 'var(--radius-full)', border: '1.5px solid var(--color-border)', background: '#fff', color: '#374151', fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '0.9375rem', cursor: 'pointer', gap: '0.625rem', marginBottom: '1.25rem' }}>
           <GoogleIcon /> Continuar con Google
         </button>
       </form>
       <Divider label="o con tu correo" />
+      </>}
       <form action={formAction} style={{ display: 'flex', flexDirection: 'column', gap: '0.875rem' }}>
         <input type="hidden" name="next" value={next} />
         <div>
