@@ -12,8 +12,7 @@ import { Dateline } from '@/components/front/Dateline'
 import { Ticker } from '@/components/front/Ticker'
 import { SectionHead } from '@/components/front/SectionHead'
 import { LeadStory, StoryCard, StoryRow } from '@/components/front/Stories'
-import { FxPanel } from '@/components/front/Board'
-import { WeatherModule } from '@/components/front/WeatherModule'
+import { FxPanel, WeatherPanel } from '@/components/front/Board'
 import { ClassifiedsGrid } from '@/components/front/Classifieds'
 import { storyPhotos } from '@/lib/photo-pick'
 import { AdSlot } from '@/components/front/AdSlot'
@@ -103,14 +102,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             )}
           </section>
 
-          {/* ── Today board: dollar, ad ───────────────────────────────── */}
+          {/* ── Today board: dollar, weather, sea, ad ─────────────────── */}
           <aside className="fp-board" aria-label={t('today_title')}>
             <FxPanel locale={locale} fx={fx} />
+            <WeatherPanel locale={locale} wx={wx} sea={sea} />
             <div style={{ marginTop: '1.25rem' }}><AdSlot locale={locale} /></div>
           </aside>
-
-          {/* ── Weather: right after the top stories; the ticker above links here ── */}
-          <WeatherModule locale={locale} wx={wx} sea={sea} />
 
           {/* ── More news ─────────────────────────────────────────────── */}
           {more.length > 0 && (

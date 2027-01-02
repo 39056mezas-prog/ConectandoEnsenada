@@ -3,7 +3,7 @@
 ## [Unreleased] — Live weather map
 
 ### Added
-- Weather block on the front page, right after the top stories: today's numbers, 5-day forecast and sea next to a live Windy map. The temperature in the top strip links to it. Privacy page updated to mention it. Windy's free widget is for media sites, not commercial ones: check its terms before selling ads.
+- Small live Windy map inside the "Clima" box on the front page. Nothing else on the page moved. Privacy page updated to mention it. Windy's free widget is for media sites, not commercial ones: check its terms before selling ads.
 
 ## [Unreleased] — Google can index every page
 
