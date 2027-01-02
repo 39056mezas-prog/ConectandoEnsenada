@@ -4,7 +4,7 @@ import type { FxSnapshot } from '@/lib/live/fx'
 import { describeCode, type MarineSnapshot, type WeatherSnapshot } from '@/lib/live/weather'
 import { formatClock, num } from '@/lib/format'
 
-/** One-line strip of live numbers (dollar, weather, waves, sunset). Hides what it doesn't have. */
+/** One-line strip of live numbers (weather, dollar, waves, sunset). Hides what it doesn't have. Weather jumps to the weather block. */
 export async function Ticker({ locale, fx, wx, sea }: { locale: string; fx: FxSnapshot | null; wx: WeatherSnapshot | null; sea: MarineSnapshot | null }) {
   const t = await getTranslations({ locale, namespace: 'front' })
   const change = fx && fx.previous ? ((fx.rate - fx.previous) / fx.previous) * 100 : null
@@ -14,6 +14,13 @@ export async function Ticker({ locale, fx, wx, sea }: { locale: string; fx: FxSn
     <div className="fp-ticker" role="region" aria-label={t('ticker_label')}>
       <div className="container-app">
         <div className="fp-ticker-row">
+          {wx && (
+            <a href="#clima" className="fp-tick">
+              <span className="fp-tick-k">{t('ticker_temp')}</span>
+              <span className="fp-tick-v">{num(wx.tempC, locale)}°C</span>
+              <span style={{ color: 'rgb(255 255 255 / 0.85)' }}>{t(`wx.${describeCode(wx.code, wx.isDay).key}`)}</span>
+            </a>
+          )}
           {fx && (
             <div className="fp-tick">
               <span className="fp-tick-k">{t('ticker_usd')}</span>
@@ -26,18 +33,11 @@ export async function Ticker({ locale, fx, wx, sea }: { locale: string; fx: FxSn
               )}
             </div>
           )}
-          {wx && (
-            <div className="fp-tick">
-              <span className="fp-tick-k">{t('ticker_temp')}</span>
-              <span className="fp-tick-v">{num(wx.tempC, locale)}°C</span>
-              <span style={{ color: 'rgb(255 255 255 / 0.85)' }}>{t(`wx.${describeCode(wx.code, wx.isDay).key}`)}</span>
-            </div>
-          )}
           {sea?.waveM != null && (
-            <div className="fp-tick">
+            <a href="#clima" className="fp-tick">
               <span className="fp-tick-k">{t('ticker_waves')}</span>
               <span className="fp-tick-v">{num(sea.waveM, locale, 1)} m</span>
-            </div>
+            </a>
           )}
           {sunset && (
             <div className="fp-tick" style={{ borderRight: 0 }}>

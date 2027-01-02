@@ -10,10 +10,10 @@ import { getClassifieds } from '@/modules/classifieds/queries'
 import { PlaceCard } from '@/components/directory/PlaceCard'
 import { Dateline } from '@/components/front/Dateline'
 import { Ticker } from '@/components/front/Ticker'
-import { WindyMap } from '@/components/front/WindyMap'
 import { SectionHead } from '@/components/front/SectionHead'
 import { LeadStory, StoryCard, StoryRow } from '@/components/front/Stories'
-import { FxPanel, WeatherPanel } from '@/components/front/Board'
+import { FxPanel } from '@/components/front/Board'
+import { WeatherModule } from '@/components/front/WeatherModule'
 import { ClassifiedsGrid } from '@/components/front/Classifieds'
 import { storyPhotos } from '@/lib/photo-pick'
 import { AdSlot } from '@/components/front/AdSlot'
@@ -78,8 +78,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <Dateline locale={locale} />
       <Ticker locale={locale} fx={fx} wx={wx} sea={sea} />
 
-      <WindyMap locale={locale} />
-
       {showDemoBanner && (
         <p role="note" className="fp-small" style={{ background: 'var(--color-cyan-50)', color: 'var(--color-navy-800)', textAlign: 'center', padding: '0.5rem 1rem', fontWeight: 700 }}>{t('demo_banner')}</p>
       )}
@@ -105,12 +103,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             )}
           </section>
 
-          {/* ── Today board: dollar, weather, sea, ad ─────────────────── */}
+          {/* ── Today board: dollar, ad ───────────────────────────────── */}
           <aside className="fp-board" aria-label={t('today_title')}>
             <FxPanel locale={locale} fx={fx} />
-            <WeatherPanel locale={locale} wx={wx} sea={sea} />
             <div style={{ marginTop: '1.25rem' }}><AdSlot locale={locale} /></div>
           </aside>
+
+          {/* ── Weather: right after the top stories; the ticker above links here ── */}
+          <WeatherModule locale={locale} wx={wx} sea={sea} />
 
           {/* ── More news ─────────────────────────────────────────────── */}
           {more.length > 0 && (

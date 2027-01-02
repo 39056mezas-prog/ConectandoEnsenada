@@ -3,7 +3,7 @@
 ## [Unreleased] — Live weather map
 
 ### Added
-- Live Windy map of Ensenada at the top of the front page, above the news. Privacy page updated to mention it. Windy's free widget is for media sites, not commercial ones: check its terms before selling ads.
+- Weather block on the front page, right after the top stories: today's numbers, 5-day forecast and sea next to a live Windy map. The temperature in the top strip links to it. Privacy page updated to mention it. Windy's free widget is for media sites, not commercial ones: check its terms before selling ads.
 
 ## [Unreleased] — Google can index every page
 
