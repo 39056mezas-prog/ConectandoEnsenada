@@ -38,7 +38,7 @@ export default function PrivacidadPage() {
               <p>Puede Acceder, Rectificar, Cancelar y Oponerse al tratamiento. Solicite a <a href="mailto:privacidad@conectandoensenada.org" style={{ color: 'var(--color-accent)' }}>privacidad@conectandoensenada.org</a>. Respondemos en 20 días hábiles.</p>
             </S>
             <S title="6. Cookies">
-              <p>Usamos cookies técnicas de sesión y Plausible Analytics (sin cookies de rastreo, sin PII).</p>
+              <p>Usamos cookies técnicas de sesión y Vercel Web Analytics (sin cookies de rastreo, datos anónimos).</p>
             </S>
             <S title="7. Retención">
               <p>Conservamos sus datos mientras su cuenta esté activa. Al eliminarla, sus datos se borran en 30 días.</p>

@@ -1,5 +1,13 @@
 # Changelog — ConectandoEnsenada.org
 
+## [Unreleased] — Login fix + Vercel Web Analytics
+
+### Fixed
+- **Email login never finished**: the email link returns `?code=`, but `/api/auth/confirm` only read `?token_hash=`, so every sign-in was dropped. Both auth routes now share `lib/auth/complete-sign-in.ts` and accept either form. A link opened in a different browser now says so.
+
+### Added
+- Vercel Web Analytics (page views and referrers). Privacy page updated to match.
+
 ## [Unreleased] — Newspaper front page ("EnsenadaHoy 2.0")
 
 ### Added

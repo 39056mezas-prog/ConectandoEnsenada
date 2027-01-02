@@ -10,6 +10,7 @@ const INIT: MagicLinkState = {}
 const ERR: Record<string, string> = {
   auth_callback_failed: 'Hubo un problema al iniciar sesión. Intenta de nuevo.',
   link_expired: 'El enlace ha expirado. Solicita uno nuevo.',
+  other_browser: 'Abre el enlace en el mismo navegador donde lo pediste. Solicita uno nuevo aquí.',
 }
 
 export default function LoginPage() {
@@ -23,7 +24,7 @@ export default function LoginPage() {
       <div style={{ textAlign: 'center', padding: '1rem 0' }}>
         <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>📬</div>
         <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.375rem', fontWeight: 800, color: 'var(--color-navy-600)', marginBottom: '0.5rem' }}>Revisa tu correo</h2>
-        <p style={{ color: 'var(--color-text-secondary)', lineHeight: 1.6 }}>Te enviamos un enlace de acceso. Haz clic en él para entrar.</p>
+        <p style={{ color: 'var(--color-text-secondary)', lineHeight: 1.6 }}>Te enviamos un enlace de acceso. Ábrelo en este mismo navegador para entrar.</p>
       </div>
     </AuthShell>
   )
